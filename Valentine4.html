@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Story 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+body{
+  margin:0;height:100vh;overflow:hidden;
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  display:flex;align-items:center;justify-content:center;
+  color:white;
+}
+.box{
+  width:100%;max-width:400px;height:580px;
+  position:relative;
+}
+.slide{
+  position:absolute;inset:0;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(14px);
+  border-radius:20px;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(20px) scale(0.97);
+  transition:0.6s;
+}
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0) scale(1);
+}
+img{
+  width:200px;
+  border-radius:16px;
+  margin-bottom:15px;
+}
+button{
+  border:none;
+  padding:12px 24px;
+  border-radius:30px;
+  font-size:1rem;
+  margin:6px;
+  cursor:pointer;
+}
+.primary{background:white;color:#ff4d6d;font-weight:bold;}
+.ghost{background:transparent;border:2px solid white;color:white;}
+.no{position:relative;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<!-- 1 -->
+<div class="slide active">
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+  <h1>Hey 👀</h1>
+  <p>Stop scrolling. This is for you.</p>
+  <button class="primary" onclick="next()">Next 👉</button>
+</div>
+
+<!-- 2 -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <h1>Quick Check 🤔</h1>
+  <p>Are you smiling right now?</p>
+  <button class="primary" onclick="next()">Maybe 🙂</button>
+  <button class="ghost" onclick="next()">Not yet 😐</button>
+</div>
+
+<!-- 3 -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <h1>Be Honest 😌</h1>
+  <p>Do you like surprises?</p>
+  <button class="primary" onclick="next()">Yes 😍</button>
+  <button class="ghost" onclick="next()">Depends 😏</button>
+</div>
+
+<!-- 4 -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+  <h1>Good Choice 💌</h1>
+  <p>I prepared something special.</p>
+  <button class="primary" onclick="next()">Show Me 👀</button>
+</div>
+
+<!-- 5 FILE -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif">
+  <h1>New File Found 📂</h1>
+  <p><b>valentine_message.exe</b></p>
+  <button class="primary" onclick="next()">Open File 🔓</button>
+</div>
+
+<!-- 6 -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/111ebonMs90YLu/giphy.gif">
+  <h1>Reading File… 💖</h1>
+  <p>It says: “Ask again, but confidently.”</p>
+  <button class="primary" onclick="next()">Continue 🔥</button>
+</div>
+
+<!-- 7 -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif">
+  <h1>Important Question 🌹</h1>
+  <p>Will you be my Valentine?</p>
+  <button class="primary" onclick="next()">Yes 💘</button>
+  <button class="ghost no" onmouseover="escape(this)">No 🙈</button>
+</div>
+
+<!-- 8 -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif">
+  <h1>Think Again 😏</h1>
+  <p>I’m patient. Are you sure?</p>
+  <button class="primary" onclick="next()">Okay… Yes 💖</button>
+</div>
+
+<!-- 9 -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif">
+  <h1>One Last Time 💗</h1>
+  <p>Pink promise? 🤞</p>
+  <button class="primary" onclick="next()">Promise 💞</button>
+</div>
+
+<!-- 10 FINAL -->
+<div class="slide">
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <h1>Happy Valentine’s Day 🥰</h1>
+  <p>You’re officially my Valentine 💘</p>
+  <p>No undo. No escape 😌</p>
+</div>
+
+</div>
+
+<script>
+const slides=document.querySelectorAll(".slide");
+let i=0;
+
+function next(){
+  slides[i].classList.remove("active");
+  i++;
+  slides[i].classList.add("active");
+}
+
+function escape(btn){
+  const x=Math.random()*200-100;
+  const y=Math.random()*200-100;
+  btn.style.transform=`translate(${x}px,${y}px)`;
+}
+</script>
+
+</body>
+</html>
